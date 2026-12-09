@@ -52,6 +52,12 @@ h2{font-size:1.25rem;font-weight:900;margin:0 0 .75rem}
 @media(min-width:640px){.grid-styles{grid-template-columns:repeat(2,1fr)}}
 .style-btn{display:flex;min-height:5rem;flex-direction:column;align-items:flex-start;gap:.15rem;padding:.75rem;text-align:left;color:var(--text)}
 .style-btn:active{transform:translateY(2px)}
+.rec-mark{display:inline-flex;width:2.1rem;height:2.1rem;flex-shrink:0;align-items:center;justify-content:center;border:2px solid var(--border);border-radius:999px;font-size:1.3rem;font-weight:900;line-height:1}
+.rec-4{background:var(--accent);color:var(--on-accent)}
+.rec-3{background:var(--ink-blue);color:#fff}
+.rec-2{background:var(--surface-alt);color:var(--text)}
+.rec-1{background:#d33a4b;color:#fff}
+.play-note{display:block;align-self:stretch;font-size:.78rem;font-weight:700;line-height:1.65;color:var(--text);background:var(--surface-alt);border-radius:.5rem;padding:.45rem .55rem;margin-top:.5rem}
 .grid-brands{display:grid;grid-template-columns:1fr;gap:.75rem}
 @media(min-width:768px){.grid-brands{grid-template-columns:repeat(2,1fr)}}
 .brand-card{display:flex;gap:.6rem;padding:.75rem}
@@ -84,8 +90,8 @@ fieldset{min-width:0}
 .slot-summary{display:flex;flex-direction:column;gap:.5rem;border:2px solid var(--border);border-radius:.5rem;padding:.5rem .6rem;background:var(--surface-alt);margin-bottom:.5rem;min-width:0}
 .slot-summary .ss-top{display:flex;align-items:center;gap:.6rem;min-width:0;width:100%}
 .slot-summary .ss-names{display:block;flex:1 1 auto;min-width:0}
-.slot-summary .ss-name{display:block;font-size:.9rem;font-weight:900;line-height:1.45;overflow-wrap:anywhere}
-.slot-summary .ss-brand{display:block;font-size:11px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.slot-summary .ss-name{display:block;font-size:.9rem;font-weight:900;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
+.slot-summary .ss-brand{display:block;font-size:11px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
 .slot-summary .ss-mainrow{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;min-width:0;width:100%}
 .slot-summary .main-chip{display:inline-flex;align-items:center;gap:.25rem;font-size:11px;font-weight:900;min-width:0}
 .slot-summary .main-chip>span{white-space:nowrap}
@@ -96,11 +102,11 @@ fieldset{min-width:0}
 .picker-tools label{display:block;min-width:0}
 .picker-tools .pt-label{display:block;font-size:11px;font-weight:900;margin-bottom:.2rem}
 .gear-count{font-size:11px;color:var(--dim);font-weight:700;margin:.3rem 0 .4rem;line-height:1.5}
-.gt-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;font-size:11px;font-weight:900;line-height:1.35;word-break:break-all}
+.gt-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;font-size:11px;font-weight:900;line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
 .gt-brand{display:block;width:100%;font-size:10px;font-weight:700;line-height:1.3;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gt-ab{display:flex;align-items:center;gap:.3rem;width:100%;min-width:0;margin-top:2px}
 .gt-ab img{flex:0 0 auto}
-.gt-ab>span{flex:1 1 auto;min-width:0;font-size:10px;font-weight:700;line-height:1.3;text-align:left;word-break:break-all}
+.gt-ab>span{flex:1 1 auto;min-width:0;font-size:10px;font-weight:700;line-height:1.3;text-align:left;word-break:keep-all;overflow-wrap:break-word}
 .sub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.4rem}
 .sub-grid label{display:block;min-width:0}
 .sub-grid select{min-width:0;width:100%}
@@ -122,6 +128,10 @@ fieldset{min-width:0}
 .ab-sec{margin:.55rem 0 0;font-size:.83rem;line-height:1.75}
 .ab-sec b{display:inline-block;border-radius:.3rem;padding:.05rem .4rem;margin-right:.35rem;font-size:11px;font-weight:900;color:#fff;background:var(--ink-blue)}
 .more-btn{display:flex;width:100%;align-items:center;justify-content:center;margin-top:.5rem;border:2px solid var(--border);border-radius:999px;padding:.5rem;font-size:.8rem;font-weight:900;background:var(--surface);color:var(--text);min-height:2.75rem}
+/* 文章は単語の途中で割らない: keep-allを基本に、行に収まらない長文だけ区切り優先で折り返す */
+main p,main li,.ab-sec,.hint,.play-note,.steps-box,.notice,.gear-count,footer,.style-btn,.weapon-btn{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.appraisal-panel,.appraisal-panel p,.appraisal-panel span,.appraisal-panel b,.appraisal-panel div{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.nw{white-space:nowrap}
 
 </style>
 </head>
@@ -149,6 +159,142 @@ ukemi:{w:['スプラローラーコラボ','ホクサイ・ヒュー','デュア
 subboost:{w:['シャープマーカー','スプラシューター煌','L3リールガンD'],why:'クイックボムはサブ性能アップで射程・爆風が伸び、効率アップで連投も効く代表格。サブがもう1つのメインになるキット。'},
 spforce:{w:['シャープマーカーGECK','わかばシューター','14式竹筒銃・甲'],why:'スペシャル性能アップで効果時間が伸びる持続系スペシャル（アメフラシ／グレートバリア／メガホンレーザー）持ちを中心に選出。'}
 };
+/* 型×ブキのおすすめ度（◎○△×）と立ち回り。
+   判定は全ブキ共通のルールで一貫させる：ブキの系統（FAM）から決まる
+   射程区分tier(0=至近〜4=長射程)・塗りpaint(0〜3)・機動力mobile(0〜2)と、
+   前衛/後衛区分・サブ/スペシャルの分類を、型ごとの狙いに照らして採点する。
+   ◎=7.5以上／○=5以上／△=2.5以上／×=2.5未満。 */
+var FAMT={
+shooter:{'スプラ系':[2,1.5,1],'わかば系':[1,3,2],'モデラー系':[1,3,2],'ボールド系':[0,1,2],'シャープ系':[2,1,2],'N-ZAP系':[2,2,2],'.52ガロン系':[2,1,1],'プライム系':[3,1,1],'.96ガロン系':[3,1,0],'ボトル系':[2,1,1],'ジェット系':[4,1,0],'スペース系':[3,1,1],'L3系':[2,1,1],'H3系':[2,1,0]},
+roller:{'スプラ系':[2,1,1],'カーボン系':[1,1,2],'ダイナモ系':[3,2.5,0],'ヴァリアブル系':[2,1,1],'ワイド系':[2,3,1]},
+charger:{'スプラ系':[4,0,0],'スクイックリン系':[3,0,2],'ソイ系':[2,0,1],'竹筒銃系':[2,0,1],'リッター系':[4,0,0],'R-PEN系':[4,0,1]},
+slosher:{'バケット系':[2,1.5,1],'ヒッセン系':[1,1,2],'スクリュー系':[2,1,1],'フロッシャー系':[3,3,0],'エクス系':[4,1,0],'モップリン系':[2,3,1]},
+spinner:{'スプラ系':[2,1,1],'バレル系':[3,1,0],'ノーチラス系':[2,1,1],'クーゲル系':[3,1,1],'ハイドラント系':[4,1,0],'イグザミナー系':[2,2,1]},
+maneuver:{'スプラ系':[2,1,2],'スパッタリー系':[1,1,2],'デュアル系':[3,1,1],'ケルビン系':[2,1,1],'クアッド系':[1,1,2],'ガエン系':[2,1,1]},
+shelter:{'パラ系':[2,1,1],'キャンピング系':[3,2,0],'スパイ系':[1,1,2],'24式系':[2,1,1]},
+blaster:{'ホット系':[2,0,1],'ノヴァ系':[0,0,2],'ラピッド系':[2,0,1],'クラッシュ系':[1,0,2],'ロング系':[3,0,0],'Rエリート系':[3,0,1],'S-BLAST系':[3,0,1]},
+brush:{'パブロ系':[0,1,2],'ホクサイ系':[1,1,2],'フィンセント系':[2,2,1]},
+stringer:{'トライ系':[4,1,0],'LACT系':[2,3,1],'フルイド系':[3,1,1]},
+wiper:{'ドライブ系':[2,1,1],'ジム系':[3,1,1],'デンタル系':[1,1,2]}
+};
+var GENRE_DEF={shooter:[2,1,1],roller:[2,1,1],charger:[4,0,0],slosher:[2,1,1],spinner:[2,1,0],maneuver:[2,1,2],shelter:[2,1,1],blaster:[2,0,1],brush:[1,1,2],stringer:[3,1,0],wiper:[2,1,1]};
+var SP_SUSTAIN={'アメフラシ':1,'グレートバリア':1,'メガホンレーザー5.1ch':1,'ホップソナー':1,'エナジースタンド':1,'スミナガシート':1};
+var SP_STRONG={'ウルトラショット':1,'ナイスダマ':1,'トリプルトルネード':1,'マルチミサイル':1,'ジェットパック':1,'カニタンク':1,'テイオウイカ':1,'メガホンレーザー5.1ch':1,'キューインキ':1};
+var SUB_GOOD={'スプラッシュボム':1,'キューバンボム':1,'タンサンボム':1,'トーピード':1,'ロボットボム':1,'カーリングボム':1};
+var SUB_WEAK={'スプリンクラー':1};
+function famNameOf(genreId,idx){var fams=FAM[genreId]||[];var pos=0;for(var i=0;i<fams.length;i++){if(idx<pos+fams[i][1])return fams[i][0];pos+=fams[i][1]}return 'その他'}
+function weaponTraits(w,genreId,idx){
+ var fam=famNameOf(genreId,idx);
+ var t=((FAMT[genreId]||{})[fam])||GENRE_DEF[genreId]||[2,1,1];
+ var heavy=(fam==='ダイナモ系'||fam==='ハイドラント系'||fam==='キャンピング系'||fam==='エクス系');
+ var ambush=0.5;
+ if(genreId==='roller'||genreId==='brush')ambush=3.5;
+ else if(genreId==='shelter')ambush=(fam==='スパイ系')?3.5:1.5;
+ else if(genreId==='blaster')ambush=t[0]<=1?3:1.5;
+ else if(genreId==='wiper')ambush=(fam==='ジム系')?4:3;
+ else if(genreId==='maneuver')ambush=1.5;
+ else if(genreId==='shooter'||genreId==='slosher')ambush=1;
+ else if(genreId==='spinner')ambush=0;
+ else if(genreId==='charger'||genreId==='stringer')ambush=-1;
+ return {genre:genreId,fam:fam,tier:t[0],paint:t[1],mobile:t[2],heavy:heavy,ambush:ambush,back:w.r==='back',
+  sensor:(w.sub==='ポイントセンサー'||w.sub==='ラインマーカー'),
+  rangeLabel:['至近距離','短射程','中射程','中〜長射程','長射程'][t[0]],
+  genreName:((GENRES.find(function(g){return g.id===genreId})||{}).n||'')};
+}
+function spPower(w){if(SP_STRONG[w.sp])return 3;if(w.sp==='エナジースタンド'||w.sp==='デコイチラシ'||w.sp==='スミナガシート')return 1;return 2}
+function spPowerLS(w){if(SP_STRONG[w.sp])return 3;if(SP_SUSTAIN[w.sp])return 2.5;if(w.sp==='デコイチラシ')return 1.5;return 2}
+function styleFitScore(styleId,w,tr){
+ var tier=tr.tier,back=tr.back;
+ switch(styleId){
+  case 'zombie':return [9,8.5,6.5,3.5,1][tier]+(tr.paint>=2?0.5:0)-(back?(tier>=4?0.5:tier===3?1:1.5):0);
+  case 'duel':return 1.8+[2.5,3.5,5,2.5,0.5][tier]+({maneuver:1.6,shooter:1.3,wiper:1,blaster:0.5,brush:0.5,slosher:0.5}[tr.genre]||0)+tr.mobile*0.4-(tr.heavy?1.5:0)-(back?1:0);
+  case 'special':return spPower(w)*2.2+tr.paint*0.8+(tier<=2?0.8:0)-(back&&tr.paint===0?0.5:0);
+  case 'stealth':return 2.5+tr.ambush+[2.5,2.5,1.5,0,-1][tier]+tr.mobile*0.4-(back?3:0)-(tr.sensor?1:0)-(tr.paint>=3?1.5:0);
+  case 'paint':return tr.paint*2.4+(SP_SUSTAIN[w.sp]?1.2:0)+(tier===2?0.8:tier===1?0.4:0)-(tier===4?1:0);
+  case 'balance':return [2.5,4,5.5,4,2.8][tier]+({shooter:2,maneuver:2,slosher:1,spinner:1,wiper:1,blaster:0.5,roller:0.5,brush:0.5,shelter:0.5,charger:0.5,stringer:0.5}[tr.genre]||0)+(tr.paint>=2?0.5:0)-(tr.heavy?0.8:0)-(back?0.5:0);
+  case 'comeback':return [9,8.5,7,3.5,1][tier]+tr.mobile*0.4-(back?(tier>=4?3:1.5):0)-(tr.heavy?1:0);
+  case 'lastspurt':return tr.paint*1.9+spPowerLS(w)*1.5+(tier===2?0.5:0)-(back?0.5:0);
+  case 'startdash':return [9,8.5,6,3,0.5][tier]+tr.mobile*0.6-(tr.heavy?2.5:0)-(back?(tier>=4?1:1.2):0);
+  case 'tenacity':return (back?5.5:tier>=3?3.5:tier===2?2:0.5)+spPowerLS(w)*0.7+((tr.genre==='charger'||tr.genre==='stringer')?0.8:0)-(tier<=1&&!back?1:0);
+  case 'ninja':return 2.5+tr.ambush+[2.5,2.5,1.2,1.2,-1][tier]+tr.mobile*0.4-(back?3.5:0)-(tr.paint>=3?1:0);
+  case 'ukemi':return 2+(w.sub==='ジャンプビーコン'?4:0)+(w.sp==='テイオウイカ'?2.5:(w.sp==='サメライド'||w.sp==='ショクワンダー')?1:0)+(back?-2:2.5)+(tier<=2?0.5:0);
+  case 'subboost':return w.sub==='クイックボム'?9.5:SUB_GOOD[w.sub]?7.2:SUB_WEAK[w.sub]?0.5:4.5;
+  case 'spforce':return SP_SUSTAIN[w.sp]?9:w.sp==='ウルトラチャクチ'?1:w.sp==='サメライド'?4:6.5;
+ }
+ return 5;
+}
+function styleFit(styleId,w,genreId,idx){
+ var tr=weaponTraits(w,genreId,idx);var sc=styleFitScore(styleId,w,tr);
+ var mark=sc>=7.5?'◎':sc>=5?'○':sc>=2.5?'△':'×';
+ var cls=mark==='◎'?'rec-4':mark==='○'?'rec-3':mark==='△'?'rec-2':'rec-1';
+ return {mark:mark,cls:cls,score:sc,tr:tr};
+}
+function stylePlayText(styleId,w,tr,mark){
+ var R=tr.rangeLabel,G=tr.genreName,sub=w.sub,sp=w.sp,main='',note='';
+ switch(styleId){
+  case 'zombie':
+   main='復活最速で即前線復帰し、'+R+'の間合いで塗りとキルを回し続ける立ち回り。'+(sub==='スプリンクラー'?sub+'で塗りを広げながら':(sub==='トラップ'||sub==='ポイントセンサー'||sub==='ラインマーカー')?sub+'で警戒しながら':sub+'で足場を作りながら')+'前に出続けよう。';
+   note=mark==='◎'?'デスが増えがちな'+G+'こそ復活短縮の恩恵が最大。'+sp+'は溜まったら惜しまず使って前線を維持。':mark==='○'?'復帰の速さで前線の人数を保つのが基本。1回ごとに塗りかキルで仕事を残そう。':mark==='△'?'デス自体が少なめな分、復活短縮の恩恵は控えめ。使うなら前に出る意識を強めに。':'後衛でデスが少ない'+G+'には復活短縮がほぼ腐る。生存やスペシャルを伸ばす型の方が噛み合う。';
+   break;
+  case 'duel':
+   main='カムバックの強化時間に'+sub+'で仕掛け、'+R+'の撃ち合いをヒト速・イカ速で制する立ち回り。復活直後が一番強い時間帯。';
+   note=mark==='◎'?'機動力のある'+G+'は速度アップがそのまま対面力になる。強化中に積極的に詰めよう。':mark==='○'?'撃ち合い中の細かい距離調整が効く構成。エイム勝負を避けず、強化時間を無駄にしない動きを。':mark==='△'?'機動力アップの恩恵はあるが取り回しは重め。正面の撃ち合いより位置取りで勝負を。':'遠距離で戦う'+G+'は速度アップを撃ち合いに変換しにくい。射程を活かす型向き。';
+   break;
+  case 'special':
+   main='塗って'+sp+'を最速で溜め、何度も回す立ち回り。'+sub+'もゲージ稼ぎと牽制に使い、デスでゲージを減らさないのが軸。';
+   note=mark==='◎'?sp+'自体が強力で回転率も上げやすい好相性。溜まったら早めに吐いて次の回転へ。':mark==='○'?sp+'を試合中に複数回使う前提で動こう。打開と抑えの両方にスペシャルを合わせる。':mark==='△'?'ゲージが溜まりにくく、'+sp+'の回数で押し切る動きはやや不向き。塗れる場面を増やして補おう。':sp+'は回して打開するタイプではなく、増加量アップの旨味が薄い。性能アップ寄りの型がおすすめ。';
+   break;
+  case 'stealth':
+   main='イカニンジャで軌跡を消し、死角から近づいて'+R+'の一撃を決める立ち回り。接近前に'+(tr.sensor?sub+'で索敵して死角を探る':sub+'で足場と死角を作る')+'。ステルスジャンプで味方への合流も安全。';
+   note=mark==='◎'?'潜伏からの奇襲がそのままキルに直結する'+G+'と好相性。'+sub+'で注意を引き、裏から仕留めよう。':mark==='○'?'裏取りと潜伏を混ぜると刺さる。塗り跡のない場所では姿が見える点だけ注意。':mark==='△'?'潜伏より正面や塗りが仕事のブキなので、奇襲はここぞの場面だけに絞ろう。':'長射程を隠れて使う意味が薄く、イカ速低下の損が大きい。射程と索敵を活かす型向き。';
+   break;
+  case 'paint':
+   main='自陣から前線まで塗り残しを埋め、'+sp+'を回して味方を助ける立ち回り。'+sub+'も塗りと牽制にフル活用する。';
+   note=mark==='◎'?'塗り性能が高く、'+sp+'でのサポートも回しやすい。打開時はスペシャルの起点になろう。':mark==='○'?'塗りでゲージを溜める動きが噛み合う。キルより先に足場作りを優先すると安定する。':mark==='△'?'本来はキル寄りのブキなので、塗りを意識しないと型の強みが出ない。意識的に塗る場面を作ろう。':'塗り性能が低くサポート役を担いにくい。キルや射程を活かす型の方が合っている。';
+   break;
+  case 'balance':
+   main='復活・効率・機動力を万遍なく積み、'+R+'の基本性能で戦う立ち回り。'+sub+'も'+sp+'も無理なく使える万能仕様。';
+   note=mark==='◎'?'弱点の少ない標準的な性能で、万遍ないギアがそのまま活きる。迷ったらこの型でOK。':mark==='○'?'大きな欠点なく使える。ルールやステージに合わせて微調整しやすい土台になる。':mark==='△'?'性能が尖ったブキなので、万能構成だと物足りなさも。尖りを伸ばす型も試す価値あり。':'尖った性能に対して万能ギアが噛み合いにくい。専用型の方が強みを出せる。';
+   break;
+  case 'comeback':
+   main='復活直後の強化時間にステルスジャンプで前線へ戻り、'+sub+'と合わせて即反撃する立ち回り。戻りの速さが武器で、強化時間に'+sp+'が重なれば一気に取り切れる。';
+   note=mark==='◎'?'機動力が高く、強化時間をそのままキルに変えやすい。復帰→即仕掛けの循環を作ろう。':mark==='○'?'復帰直後に前へ出る動きが噛み合う。強化が切れる前に1キル取り切る意識で。':mark==='△'?'復活回数が少なめだとカムバックの発動機会も減る。前に出る場面を増やせる時だけ。':'後衛で落ちにくい'+G+'はカムバックがほぼ発動しない。常時発動系の型がおすすめ。';
+   break;
+  case 'lastspurt':
+   main='前半は'+sub+'で牽制しながら生存優先で温存し、終盤に効率と回復が上がった状態で一気に塗って'+sp+'を合わせる逆転の立ち回り。';
+   note=mark==='◎'?'終盤の塗りと'+sp+'で押し切る絵が描きやすい。最後の攻防に全力を残そう。':mark==='○'?'終盤に強くなる構成。残り30秒（ガチは相手カウント50以下）からの動きを決めておくと刺さる。':mark==='△'?'終盤に塗りで押し返す力が控えめ。'+sp+'を終盤まで温存できるかが鍵。':'終盤の塗り返しもスペシャル打開も弱く、逆転の起点を作りにくい。前半から強い型向き。';
+   break;
+  case 'startdash':
+   main='開幕30秒の大幅強化で中央へ真っ先に駆け、'+sub+'で牽制しながら先手で制圧する立ち回り。効果中のキル・アシストで延長も狙える。';
+   note=mark==='◎'?'展開の速い'+G+'は開幕制圧に直結する。初動で中央と高台を先に取ろう。':mark==='○'?'開幕の位置取りで主導権を握る動きが合う。効果が切れた後は無理をせず、'+sp+'の溜まりを意識。':mark==='△'?'開幕の展開速度が並で、中央先行の旨味は控えめ。味方の速いブキに続く動きを。':'展開が遅く開幕30秒を中央制圧に使えない。初動特化より持続戦向きの型を。';
+   break;
+  case 'tenacity':
+   main='味方が落ちた人数不利の間に'+sp+'が自動で溜まる立ち回り。自分は生き残り、溜まったスペシャルで打開の起点を作る。';
+   note=mark==='◎'?'後衛で生き残りやすく、劣勢でも'+sp+'で反撃の起点を作れる好相性。':mark==='○'?'人数不利で無理に突っ込まず、ゲージと味方の復帰を待つ動きが噛み合う。':mark==='△'?'前線で自分も落ちやすいと逆境強化が止まる。生存を強く意識する時だけ。':'真っ先に倒されがちな'+G+'では発動条件を満たしにくい。復活短縮系の型が合っている。';
+   break;
+  case 'ninja':
+   main='イカニンジャ＋イカ速最大で軌跡を消して接近し、'+R+'の間合いで一気に仕留める奇襲特化の立ち回り。'+sub+'で相手の注意をそらしてから詰める。';
+   note=mark==='◎'?'接近戦が本領の'+G+'と好相性。'+sub+'で死角を作ってから詰めよう。':mark==='○'?'裏取りルートを塗っておくと接近が安定する。見つかったら素直に引く判断も大事。':mark==='△'?'射程を捨てて近づく場面が少なく、ニンジャの旨味は控えめ。潜伏は補助程度に。':'遠距離ブキに接近戦を強いる形になり、イカ速低下分だけ損をする。射程を活かす型向き。';
+   break;
+  case 'ukemi':
+   main='スーパージャンプの着地を受け身でかわし、離脱も速い生存型の立ち回り。'+sub+'や味方を足場に前線へ飛び、着地後は'+sp+'で局面を立て直す。';
+   note=mark==='◎'?(w.sub==='ジャンプビーコン'?sub+'を置いて前線へ飛ぶ場面が多く、着地狩り対策の価値が高い。':sp+'での突入・復帰が多く、着地直後の事故を減らせる。'):mark==='○'?'復帰と離脱の速さで人数を保つ動きが合う。着地地点の選び方だけは丁寧に。':mark==='△'?'ジャンプで前線に飛ぶ場面が少なめで、受け身の出番は限られる。':'基本ポジションから動かない'+G+'はスーパージャンプ自体が少なく、受け身がほぼ腐る。';
+   break;
+  case 'subboost':
+   main=sub+'を連投し、性能アップで伸びた射程・効果をもう1つのメインとして使う立ち回り。'+R+'のメインと交互に使って相手を休ませない。投げた直後のインク切れに注意。';
+   note=mark==='◎'?sub+'はサブ性能アップの恩恵が大きく、連投性能も段違い。サブ起点で撃ち合いを作ろう。':mark==='○'?sub+'の性能が底上げされ牽制力が上がる。合間に塗って'+sp+'も溜めよう。':mark==='△'?sub+'は性能アップの恩恵が小さめ。効率アップで回す分には使えるが過信は禁物。':sub+'はサブ性能アップの恩恵がほぼない。塗りやスペシャル寄りの型がおすすめ。';
+   break;
+  case 'spforce':
+   main=sp+'の溜まりを速くしつつ性能アップで効果を底上げし、質の高いスペシャルを軸に戦う立ち回り。'+sub+'で牽制してゲージを稼ぎ、'+R+'の間合いを保つ。';
+   note=mark==='◎'?sp+'は性能アップで効果時間・性能が伸びる好相性。1回のスペシャルで局面を動かそう。':mark==='○'?sp+'の性能底上げが効く。スペシャル重視型より1発の重さを取るならこちら。':mark==='△'?sp+'は性能アップの伸びしろが小さめ。増加量アップで回数を取る方が合う場面も。':sp+'は性能アップの恩恵がほぼないとされるスペシャル。回転率を上げる型がおすすめ。';
+   break;
+  default:
+   main=tr.genreName+'（'+R+'）の基本性能で戦う立ち回り。'+sub+'と'+sp+'を軸に組み立てよう。';
+ }
+ if((styleId==='stealth'||styleId==='ninja')&&tr.sensor&&(mark==='○'||mark==='△'))note=sub+'の索敵と潜伏は役割が被りがち。投げる位置で居場所を悟られないように。';
+ return main+note;
+}
+
 AB.Thermal={n:'サーマルインク'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function abName(k){return (AB[k]&&AB[k].n)||k}
@@ -245,7 +391,7 @@ function gearHTML(){
  } else if(state.screen===2&&g){
    body=weaponListHTML(g);
  } else if(state.screen===3&&w){
-   body='<section aria-label="型の選択"><button type="button" class="btn-back" data-back="2">← ブキを選び直す</button><h2 style="margin-bottom:.25rem">どんな型にしたい？</h2><p class="dim" style="font-size:.875rem;margin:0 0 .75rem">'+esc(w.n)+'（'+(w.r==='back'?'後衛寄り':'前衛寄り')+'）向けに調整された構成が出るよ。</p><div class="grid-styles">'+STYLES.map(function(s){var rc=STYLE_REC[s.id];var rec=rc?'<span style="margin-top:.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem"><span style="flex-shrink:0;white-space:nowrap;border-radius:999px;padding:.15rem .5rem;font-size:11px;font-weight:900;color:#fff;background:var(--ink-blue)">おすすめブキ</span><span style="font-size:.8rem;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere">'+rc.w.map(function(x){return esc(x)}).join('／')+'</span></span><span class="dim" style="font-size:.72rem;line-height:1.55">'+esc(rc.why)+'</span>':'';return '<button type="button" class="sticker style-btn" data-style="'+esc(s.id)+'" aria-label="型 '+esc(s.n)+'"><span style="font-size:1rem;font-weight:900">'+esc(s.n)+'</span><span class="dim" style="font-size:.75rem;line-height:1.5">'+esc(s.d)+'</span>'+rec+'</button>'}).join('')+'</div></section>';
+   body='<section aria-label="型の選択"><button type="button" class="btn-back" data-back="2">← ブキを選び直す</button><h2 style="margin-bottom:.25rem">どんな型にしたい？</h2><p class="dim" style="font-size:.875rem;margin:0 0 .75rem">'+esc(w.n)+'（'+(w.r==='back'?'後衛寄り':'前衛寄り')+'）向けに調整された構成が出るよ。おすすめ度はこのブキ基準（◎とてもおすすめ／○おすすめ／△条件付き／×非推奨）で、各型に立ち回りも載せてるよ。</p><div class="grid-styles">'+STYLES.map(function(s){var fit=styleFit(s.id,w,state.genre,state.wIndex);var play=stylePlayText(s.id,w,fit.tr,fit.mark);var rc=STYLE_REC[s.id];var rec=rc?'<span style="margin-top:.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem"><span style="flex-shrink:0;white-space:nowrap;border-radius:999px;padding:.15rem .5rem;font-size:11px;font-weight:900;color:#fff;background:var(--ink-blue)">おすすめブキ</span><span style="font-size:.8rem;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:break-word">'+rc.w.map(function(x){return '<span class="nw">'+esc(x)+'</span>'}).join('／')+'</span></span><span class="dim" style="font-size:.72rem;line-height:1.55">'+esc(rc.why)+'</span>':'';return '<button type="button" class="sticker style-btn" data-style="'+esc(s.id)+'" aria-label="型 '+esc(s.n)+'、'+esc(w.n)+'でのおすすめ度は'+fit.mark+'"><span style="display:flex;align-items:center;gap:.5rem;align-self:stretch"><span class="rec-mark '+fit.cls+'" aria-hidden="true">'+fit.mark+'</span><span style="font-size:1rem;font-weight:900">'+esc(s.n)+'</span><span class="dim" style="font-size:.7rem;font-weight:900">おすすめ度</span></span><span class="dim" style="font-size:.75rem;line-height:1.5">'+esc(s.d)+'</span><span class="play-note"><b>立ち回り：</b>'+esc(play)+'</span>'+rec+'</button>'}).join('')+'</div></section>';
  } else if(state.screen===4&&w&&st){
    body='<section aria-label="おすすめ構成の結果"><button type="button" class="btn-back" data-back="3">← 型を選び直す</button>'+resultHTML(w,st,state.wIndex)+'<button type="button" class="btn-accent" id="save-result" style="margin-top:1rem" '+(state.savedFlash?'disabled':'')+'>'+(state.savedFlash?'✓ メモに保存したよ！':'この構成をメモに保存')+'</button><p id="save-note" class="dim" style="font-size:.75rem;text-align:center;margin:.4rem 0 0">「自分のメモ」タブに保存されます（合言葉を設定すると他の端末とも同期できます）</p><button type="button" class="btn-ghost" id="restart" style="margin-top:.6rem">最初から選び直す</button></section>';
  }
@@ -411,21 +557,22 @@ function appraiseMemo(m){
  if(ap.total<57&&(57-ap.total)>=6&&weak.length<3)weak.push('未使用の枠が'+(57-ap.total)+'AP分ある（ギア未定の部位やサブの空き）。埋めるだけで合計APが伸びる。');
  return {ap:ap,weapon:w,role:role,best:best,score:score,grade:grade,strengths:strengths.slice(0,3),weak:weak.slice(0,3),pos:STYLE_POS[best.id]||''};
 }
+function kw(s){return esc(s).replace(/ゾンビ型|スペシャル|ギアパワー|ブキ|ゾンビ/g,function(m){return '<span class="nw">'+m+'</span>'})}
 function appraisalHTML(m){
  var a=appraiseMemo(m);
- if(!a.ap.total)return '<div style="margin-top:.75rem;border:2px solid var(--border);border-radius:.5rem;background:var(--surface-alt);padding:.6rem .7rem"><p style="margin:0;font-size:.83rem;line-height:1.7;font-weight:700">ギアが1つも選ばれていないので、まだ査定できないよ。アタマ・フク・クツを選んでから見てみてね。</p></div>';
+ if(!a.ap.total)return '<div class="appraisal-panel" style="margin-top:.75rem;border:2px solid var(--border);border-radius:.5rem;background:var(--surface-alt);padding:.6rem .7rem"><p style="margin:0;font-size:.83rem;line-height:1.7;font-weight:700">ギアが1つも選ばれていないので、まだ査定できないよ。アタマ・フク・クツを選んでから見てみてね。</p></div>';
  var gc=a.grade==='S'?'background:#e6ff3d;color:#17171f':a.grade==='A'?'background:#4d84ff;color:#fff':a.grade==='B'?'background:#a86bff;color:#fff':a.grade==='C'?'background:#5a6090;color:#fff':'background:#d33a4b;color:#fff';
  var pills=a.ap.detail.map(function(d){return '<span class="ap-pill">'+abIcon(d.key,22)+esc(abName(d.key))+' <b>'+d.ap+'</b> <span class="dim">（'+d.mains+'.'+d.subs+'）</span></span>'}).join('');
- var kit=a.weapon?'<p style="margin:.45rem 0 0;font-size:.83rem;line-height:1.7">ブキのキット：サブ「'+esc(a.weapon.sub)+'」／スペシャル「'+esc(a.weapon.sp)+'」'+(a.role==='back'?'。後衛ブキなので、射程を活かせる位置取りが前提になる。':'')+'</p>':'';
- var sList=a.strengths.map(function(t){return '<p style="margin:.25rem 0 0;font-size:.83rem;line-height:1.7">・'+esc(t)+'</p>'}).join('');
- var wList=a.weak.length?a.weak.map(function(t){return '<p style="margin:.25rem 0 0;font-size:.83rem;line-height:1.7">・'+esc(t)+'</p>'}).join(''):'<p style="margin:.25rem 0 0;font-size:.83rem;line-height:1.7">・大きな穴は見当たらないよ。</p>';
- var rcB=STYLE_REC[a.best.id];var recLine=rcB?'<p style="margin:.45rem 0 0;font-size:.83rem;line-height:1.7"><b>'+esc(a.best.n)+'型のおすすめブキ：</b><span style="word-break:keep-all;overflow-wrap:anywhere">'+rcB.w.map(function(x){return esc(x)}).join('／')+'</span>'+((a.weapon&&rcB.w.indexOf(a.weapon.n)>=0)?' <span style="font-weight:900">（いまのブキも入ってるよ）</span>':'')+'</p>':'';
- return '<div style="margin-top:.75rem;border:2px solid var(--border);border-radius:.5rem;background:var(--surface-alt);padding:.6rem .7rem" aria-label="査定結果">'
- +'<div style="display:flex;align-items:center;gap:.6rem"><span style="display:inline-flex;width:2.6rem;height:2.6rem;flex-shrink:0;align-items:center;justify-content:center;border-radius:.5rem;font-size:1.35rem;font-weight:900;'+gc+'">'+a.grade+'</span><span style="min-width:0"><span style="display:block;font-size:.95rem;font-weight:900">'+esc(a.best.n)+'型との一致度 '+a.score+'%</span><span class="dim" style="display:block;font-size:11px;font-weight:700">総合評価 '+a.grade+' ／ 合計 '+a.ap.total+'AP（最大57）</span></span></div>'
- +'<p style="margin:.55rem 0 0;font-size:.83rem;line-height:1.7"><b>向いている型・立ち回り：</b>'+esc(a.best.n)+'型 ／ '+esc(a.pos)+'<br><span class="dim">'+esc(a.best.d)+'</span></p>'
+ var kit=a.weapon?'<p style="margin:.45rem 0 0;font-size:.83rem;line-height:1.7"><span class="nw">ブキ</span>のキット：<span class="nw">サブ</span>「<span class="nw">'+esc(a.weapon.sub)+'</span>」／<span class="nw">スペシャル</span>「<span class="nw">'+esc(a.weapon.sp)+'</span>」'+(a.role==='back'?'。<span class="nw">後衛ブキ</span>なので、射程を活かせる位置取りが前提になる。':'')+'</p>':'';
+ var sList=a.strengths.map(function(t){return '<p style="margin:.25rem 0 0;font-size:.83rem;line-height:1.7">・'+kw(t)+'</p>'}).join('');
+ var wList=a.weak.length?a.weak.map(function(t){return '<p style="margin:.25rem 0 0;font-size:.83rem;line-height:1.7">・'+kw(t)+'</p>'}).join(''):'<p style="margin:.25rem 0 0;font-size:.83rem;line-height:1.7">・大きな穴は見当たらないよ。</p>';
+ var rcB=STYLE_REC[a.best.id];var recLine=rcB?'<p style="margin:.45rem 0 0;font-size:.83rem;line-height:1.7"><b>'+kw(a.best.n)+'型のおすすめ<span class="nw">ブキ</span>：</b><span style="word-break:keep-all;overflow-wrap:break-word">'+rcB.w.map(function(x){return '<span class="nw">'+esc(x)+'</span>'}).join('／')+'</span>'+((a.weapon&&rcB.w.indexOf(a.weapon.n)>=0)?' <span style="font-weight:900">（いまの<span class="nw">ブキ</span>も入ってるよ）</span>':'')+'</p>':'';
+ return '<div class="appraisal-panel" style="margin-top:.75rem;border:2px solid var(--border);border-radius:.5rem;background:var(--surface-alt);padding:.6rem .7rem" aria-label="査定結果">'
+ +'<div style="display:flex;align-items:center;gap:.6rem"><span style="display:inline-flex;width:2.6rem;height:2.6rem;flex-shrink:0;align-items:center;justify-content:center;border-radius:.5rem;font-size:1.35rem;font-weight:900;'+gc+'">'+a.grade+'</span><span style="min-width:0"><span style="display:block;font-size:.95rem;font-weight:900">'+kw(a.best.n)+'型との一致度 '+a.score+'%</span><span class="dim" style="display:block;font-size:11px;font-weight:700">総合評価 '+a.grade+' ／ 合計 '+a.ap.total+'AP（最大57）</span></span></div>'
+ +'<p style="margin:.55rem 0 0;font-size:.83rem;line-height:1.7"><b>向いている型・<span class="nw">立ち回り</span>：</b>'+kw(a.best.n)+'型 ／ '+kw(a.pos)+'<br><span class="dim">'+kw(a.best.d)+'</span></p>'
  +recLine
  +kit
- +'<p style="margin:.55rem 0 .35rem;font-size:.75rem;font-weight:900">ギアパワー内訳（AP）</p><div style="display:flex;flex-wrap:wrap;gap:.4rem">'+pills+'</div>'
+ +'<p style="margin:.55rem 0 .35rem;font-size:.75rem;font-weight:900"><span class=\"nw\">ギアパワー</span>内訳（AP）</p><div style="display:flex;flex-wrap:wrap;gap:.4rem">'+pills+'</div>'
  +'<p style="margin:.6rem 0 0;font-size:.75rem;font-weight:900">強み</p>'+sList
  +'<p style="margin:.6rem 0 0;font-size:.75rem;font-weight:900">改善提案</p>'+wList
  +'</div>';
